@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Blockchain &amp; son Code — Présentation 3D Interactive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="gl"></canvas>
+  <div id="ov"></div>
+  <div id="tooltip3d"></div>
+
+  <!-- Top HUD -->
+  <div id="hud">
+    <div id="brand" title="Ouvrir le sommaire (G)">
+      <span class="dot"></span>
+      <span>La Blockchain &amp; son Code</span>
+      <span class="badge-chap" id="chap-badge">INTRO</span>
+    </div>
+    <div id="hud-right">
+      <div id="author-tag">Hassen Achour · 3e BI G2</div>
+      <div id="count">1 / 40</div>
+    </div>
+    <div id="prog"><i></i></div>
+  </div>
+
+  <!-- Bottom Floating Controls -->
+  <div id="ctrl" class="show">
+    <button data-a="prev" title="Précédent (←)">◀</button>
+    <button data-a="grid" title="Sommaire &amp; Planches (G)">☰ Planches</button>
+    <button data-a="play" title="Lecture automatique (P)">▶ Lecture</button>
+    <button data-a="next" title="Suivant (→ / Espace)">▶▶</button>
+    <button data-a="notes" title="Notes de l'orateur (N)">Notes</button>
+    <button data-a="fs" title="Plein écran (F)">Plein écran</button>
+    <button data-a="help" title="Raccourcis (?)">?</button>
+  </div>
+
+  <!-- Speaker Notes -->
+  <div id="notes"></div>
+
+  <!-- Help Modal -->
+  <div id="help">
+    <div class="help-card">
+      <h3>Commandes &amp; Interactions 3D</h3>
+      <div class="help-grid">
+        <div><kbd>→</kbd> / <kbd>Espace</kbd> Planche suivante</div>
+        <div><kbd>←</kbd> Planche précédente</div>
+        <div><kbd>G</kbd> Ouvrir la grille des 40 planches</div>
+        <div><kbd>P</kbd> Mode lecture automatique</div>
+        <div><kbd>N</kbd> Notes de l'orateur</div>
+        <div><kbd>F</kbd> Mode plein écran</div>
+        <div><kbd>H</kbd> Masquer / afficher l'interface</div>
+        <div><kbd>Début</kbd> / <kbd>Fin</kbd> Aller au début / à la fin</div>
+      </div>
+      <p class="help-tip">💡 Bougez la souris pour orienter la caméra 3D. Utilisez les boutons interactifs sur les planches pour exécuter du SHA-256, miner un bloc ou simuler une attaque en direct !</p>
+      <button class="btn-close-help" onclick="document.getElementById('help').classList.remove('show')">Fermer (Échap)</button>
+    </div>
+  </div>
+
+  <!-- Slide Grid Drawer -->
+  <div id="drawer">
+    <div class="drawer-head">
+      <div>
+        <span class="kick">IHEC Carthage · Sécurité des SI</span>
+        <h2>Navigation des 40 planches</h2>
+      </div>
+      <button id="drawer-close" title="Fermer (Échap)">✕</button>
+    </div>
+    <div id="drawer-grid"></div>
+  </div>
+
+  <!-- Loader -->
+  <div id="load">
+    <div class="loader-cube">
+      <div></div><div></div><div></div><div></div>
+    </div>
+    <div class="loader-txt">INITIALISATION DE LA BLOCKCHAIN 3D…</div>
+  </div>
+
+  <!-- Rough SVG filter for stamps -->
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3"/>
+    </filter>
+  </svg>
+
+  <script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
+  <script src="js/slides-data.js"></script>
+  <script src="js/scenes3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
