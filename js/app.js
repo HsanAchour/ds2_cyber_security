@@ -306,6 +306,18 @@ window.App = (function () {
     out.innerHTML = `<b>✓ Double SHA-256 vérifié (80 octets) :</b><br>${genesisHash}`;
   }
 
+  function stepRustAttack(step) {
+    const out = document.getElementById('rust-attack-out');
+    if (!out) return;
+    const msgs = {
+      1: '<span style="color:var(--teal);font-weight:700">✓ Étape 1 — chaîne intacte → Ok(())</span><br>Les 3 verrous passent sur les blocs 0, 1 et 2.',
+      2: '<span style="color:var(--rose);font-weight:700">✗ Étape 2 — contenu modifié → Err("bloc 1 : contenu altéré (empreinte du contenu incorrecte)")</span><br>Verrou 1 déclenché : merkle_root_hash != sha256d("Bob -> Eve : 400").',
+      3: '<span style="color:var(--must);font-weight:700">✗ Étape 3 — empreinte contenu MAJ → Err("bloc 1 : la preuve-de-travail n\'est pas satisfaite")</span><br>Verrou 2 déclenché : le nouveau hash ne respecte plus la cible bits.',
+      4: '<span style="color:var(--verm);font-weight:700">✗ Étape 4 — bloc 1 re-miné → Err("bloc 2 : l\'empreinte du bloc précédent ne correspond plus")</span><br>Verrou 3 déclenché : il faudrait re-miner aussi tous les blocs suivants !'
+    };
+    out.innerHTML = msgs[step] || '';
+  }
+
   return {
     init,
     go,
@@ -316,7 +328,8 @@ window.App = (function () {
     toggleBobCheat,
     toggleTamper,
     runLiveMiner,
-    verifyGenesis
+    verifyGenesis,
+    stepRustAttack
   };
 })();
 

@@ -986,6 +986,164 @@ window.Scene3D = (function () {
     });
   }
 
+  function buildRustArchitecture3D() {
+    camTarget = { x: 0, y: 0.15, z: 13.6 };
+    stageGroup.position.set(3.25, 0.1, 0);
+    stageGroup.scale.setScalar(0.84);
+
+    // Central Cargo + sha2 core
+    const core = createCrystalCube(1.2, COLORS.verm);
+    stageGroup.add(core);
+    const coreHit = new THREE.Mesh(
+      new THREE.BoxGeometry(1.3, 1.3, 1.3),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0 })
+    );
+    coreHit.material.emissiveIntensity = 0;
+    registerHover(coreHit, 'Cargo.toml · blockchain_tp', 'Edition 2021 · crate sha2 = "0.10" · --release');
+    stageGroup.add(coreHit);
+
+    const coreLbl = makeLabel('Cargo.toml · sha2', { scale: 0.007, color: '#F2C14E', border: '#E4572E' });
+    coreLbl.position.set(0, -1.05, 0.3);
+    stageGroup.add(coreLbl);
+
+    // Subtle 3D ring connecting the 6 modules in XY plane
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(2.95, 0.028, 14, 72),
+      new THREE.MeshBasicMaterial({ color: COLORS.verm, transparent: true, opacity: 0.35 })
+    );
+    stageGroup.add(ring);
+
+    const modules = [
+      { name: 'src/main.rs', desc: 'Orchestrateur & 6 démonstrations (142 L)', col: COLORS.verm },
+      { name: 'src/hash.rs', desc: 'SHA-256, sha256d, hex & Little-Endian (28 L)', col: COLORS.teal },
+      { name: 'src/pow.rs', desc: 'Minage nonce u32 & chrono --release (32 L)', col: COLORS.must },
+      { name: 'src/target.rs', desc: 'Décodage bits, difficulté & retarget (32 L)', col: COLORS.indigo },
+      { name: 'src/header.rs', desc: 'Struct Header 80 octets & serialize() (27 L)', col: COLORS.lilac },
+      { name: 'src/chain.rs', desc: 'Block, mine() & verify_chain() (48 L)', col: COLORS.emerald }
+    ];
+
+    const nodes = [];
+    const rx = 3.15, ry = 2.65;
+    modules.forEach((m, i) => {
+      // Offset by 30 deg (PI/6) so no module is directly on top of center label
+      const ang = (i / modules.length) * Math.PI * 2 + Math.PI / 6;
+      const x = Math.cos(ang) * rx;
+      const y = Math.sin(ang) * ry;
+      const z = (i % 2 === 0 ? 0.35 : -0.35);
+
+      const cube = createCrystalCube(0.84, m.col);
+      cube.position.set(x, y, z);
+      stageGroup.add(cube);
+
+      const hit = new THREE.Mesh(
+        new THREE.BoxGeometry(0.95, 0.95, 0.95),
+        new THREE.MeshBasicMaterial({ transparent: true, opacity: 0 })
+      );
+      hit.position.copy(cube.position);
+      registerHover(hit, m.name, m.desc);
+      stageGroup.add(hit);
+
+      const lbl = makeLabel(m.name, { scale: 0.0068, border: '#' + m.col.toString(16).padStart(6, '0') });
+      lbl.position.set(0, y >= 0 ? 0.78 : -0.78, 0);
+      cube.add(lbl);
+
+      const pts = [new THREE.Vector3(0, 0, 0), new THREE.Vector3(x, y, z)];
+      const line = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(pts),
+        new THREE.LineBasicMaterial({ color: m.col, transparent: true, opacity: 0.45 })
+      );
+      stageGroup.add(line);
+
+      nodes.push({ cube, hit, baseY: y });
+    });
+
+    animCallbacks.push((t) => {
+      core.rotation.y = t * 0.45;
+      core.rotation.x = Math.sin(t * 0.6) * 0.15;
+      nodes.forEach((n, i) => {
+        n.cube.rotation.y = t * 0.5 + i;
+        n.cube.position.y = n.baseY + Math.sin(t * 1.4 + i) * 0.1;
+        n.hit.position.copy(n.cube.position);
+      });
+    });
+  }
+
+  function buildRustVsJs3D() {
+    camTarget = { x: 0, y: 1.1, z: 14.0 };
+    stageGroup.position.set(3.25, -1.8, 0);
+    stageGroup.scale.setScalar(0.82);
+
+    const stage = createChartStage(8.6, 2.6, 4.7, 'Préfixe PoW ("00" → "00000")', 'Temps (ms · échelle log)');
+    stageGroup.add(stage);
+
+    const data = [
+      { lbl: '"00"', js: 1, rust: 0.2, jsTxt: '1 ms', rustTxt: '0 ms', hJs: 0.55, hRust: 0.18 },
+      { lbl: '"000"', js: 254, rust: 32, jsTxt: '254 ms', rustTxt: '32 ms', hJs: 2.0, hRust: 1.05 },
+      { lbl: '"0000"', js: 1486, rust: 162, jsTxt: '1 486 ms', rustTxt: '162 ms', hJs: 3.15, hRust: 1.85 },
+      { lbl: '"00000"', js: 12241, rust: 1899, jsTxt: '12 241 ms', rustTxt: '1 899 ms', hJs: 4.35, hRust: 2.85 }
+    ];
+
+    const bars = [];
+    data.forEach((d, i) => {
+      const x = (i - 1.5) * 1.9;
+
+      // Node.js bar (Teal)
+      const g1 = new THREE.CylinderGeometry(0.28, 0.34, 1, 24);
+      g1.translate(0, 0.5, 0);
+      const b1 = new THREE.Mesh(g1, new THREE.MeshPhysicalMaterial({
+        color: COLORS.teal, emissive: COLORS.teal, emissiveIntensity: 0.42, roughness: 0.16, clearcoat: 1.0
+      }));
+      b1.position.set(x - 0.36, 0, 0.25);
+      b1.scale.y = 0.05;
+      registerHover(b1, `Node.js · ${d.lbl}`, `Temps mesuré : ${d.jsTxt}`);
+      stage.add(b1);
+
+      const l1 = makeLabel(d.jsTxt, { scale: 0.0078, color: '#2DD4BF', bg: false });
+      l1.position.set(x - 0.36, 0.35, 0.25);
+      stage.add(l1);
+
+      // Rust --release bar (Vermilion/Orange)
+      const g2 = new THREE.CylinderGeometry(0.28, 0.34, 1, 24);
+      g2.translate(0, 0.5, 0);
+      const b2 = new THREE.Mesh(g2, new THREE.MeshPhysicalMaterial({
+        color: COLORS.verm, emissive: COLORS.verm, emissiveIntensity: 0.55, roughness: 0.16, clearcoat: 1.0
+      }));
+      b2.position.set(x + 0.36, 0, -0.25);
+      b2.scale.y = 0.05;
+      const ratio = d.rust > 1 ? ` (~${(d.js / d.rust).toFixed(1)}× plus rapide)` : '';
+      registerHover(b2, `Rust --release · ${d.lbl}`, `Temps mesuré : ${d.rustTxt}${ratio}`);
+      stage.add(b2);
+
+      const l2 = makeLabel(d.rustTxt, { scale: 0.0078, color: '#ff9d7e', bg: false });
+      l2.position.set(x + 0.36, 0.35, -0.25);
+      stage.add(l2);
+
+      const catLbl = makeLabel(d.lbl, { scale: 0.0078, bg: false });
+      catLbl.position.set(x, -0.38, 0.85);
+      stage.add(catLbl);
+
+      bars.push({ mesh: b1, topLbl: l1, targetH: d.hJs, delay: i * 0.1 });
+      bars.push({ mesh: b2, topLbl: l2, targetH: d.hRust, delay: i * 0.1 + 0.08 });
+    });
+
+    const speedBadge = makeLabel('Rust --release : ~6,4× plus rapide !', { scale: 0.0078, color: '#F2C14E', border: '#E4572E' });
+    speedBadge.position.set(0.8, 4.95, 0);
+    stage.add(speedBadge);
+
+    let start = null;
+    animCallbacks.push((t) => {
+      if (start === null) start = t;
+      const elapsed = t - start;
+      bars.forEach((b) => {
+        const p = Math.max(0, Math.min(1, (elapsed - b.delay) / 0.85));
+        const ease = 1 - Math.pow(1 - p, 3);
+        const curH = Math.max(0.05, b.targetH * ease);
+        b.mesh.scale.y = curH;
+        b.topLbl.position.y = curH + 0.32;
+      });
+    });
+  }
+
   const BUILDERS = {
     ambient_cyber: buildAmbientCyber,
     blockchain_hero: () => buildBlockchainHero(false),
@@ -997,7 +1155,9 @@ window.Scene3D = (function () {
     halving_3d: buildHalving3D,
     double_spend_3d: buildDoubleSpend3D,
     dicp_3d: buildDicp3D,
-    endian_3d: buildEndian3D
+    endian_3d: buildEndian3D,
+    rust_architecture_3d: buildRustArchitecture3D,
+    rust_vs_js_3d: buildRustVsJs3D
   };
 
   function setScene(key, isLight) {

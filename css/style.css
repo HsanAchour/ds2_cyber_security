@@ -191,6 +191,12 @@ body.light .hand {
   gap: 1.1vw;
 }
 
+.grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.95vw;
+}
+
 .split-left {
   width: 48%;
   max-width: 720px;
@@ -920,7 +926,7 @@ body.hud-hidden #ctrl {
 }
 
 @media (max-width: 900px) {
-  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; }
   .split-left, .split-right { width: 100%; }
   #author-tag { display: none; }
 }

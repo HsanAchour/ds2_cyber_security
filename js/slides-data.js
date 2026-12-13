@@ -21,7 +21,6 @@ window.SLIDES = [
             <span class="chip teal">3e année BI · Groupe 2</span>
             <span class="chip must">Année 2026–2027</span>
           </div>
-          <p class="hand rv d4" style="margin-top:1em">Présentation 3D interactive · moitié maths… moitié code</p>
         </div>
       </div>`
   },
@@ -53,31 +52,36 @@ window.SLIDES = [
     title: 'Au programme de cette présentation',
     scene: 'ambient_cyber',
     light: false,
-    note: '<b>Planche 3 :</b> Plan en 4 parties. Cliquez sur n\'importe quelle carte pour sauter directement au chapitre.',
+    note: '<b>Planche 3 :</b> Plan en 5 parties. Cliquez sur n\'importe quelle carte pour sauter directement au chapitre.',
     html: `
       <div class="pad">
         <div class="kick rv">PLANCHE III · SOMMAIRE</div>
         <h2 class="h2 rv d1" style="margin-bottom:1.2em">Au programme de cette présentation</h2>
-        <div class="grid-4 rv d2">
+        <div class="grid-5 rv d2">
           <div class="glass glass-accent hoverable" style="cursor:pointer" onclick="App.go(3)">
-            <div class="big" style="font-size:clamp(32px,3.2vw,60px);color:var(--verm)">01</div>
-            <div class="h3" style="margin:.4em 0">Genèse &amp; Confiance</div>
-            <p class="p-sm">De la monnaie de troc au registre partagé de Satoshi Nakamoto (Planches 4–11)</p>
+            <div class="big" style="font-size:clamp(28px,2.8vw,52px);color:var(--verm)">01</div>
+            <div class="h3" style="margin:.35em 0">Genèse &amp; Confiance</div>
+            <p class="p-sm">De la monnaie de troc au registre partagé de Satoshi (Planches 4–11)</p>
           </div>
           <div class="glass glass-teal hoverable" style="cursor:pointer" onclick="App.go(11)">
-            <div class="big" style="font-size:clamp(32px,3.2vw,60px);color:var(--teal)">02</div>
-            <div class="h3" style="margin:.4em 0">Architecture &amp; Consensus</div>
-            <p class="p-sm">SHA-256, blocs, chaîne, P2P, preuve de travail et halving (Planches 12–21)</p>
+            <div class="big" style="font-size:clamp(28px,2.8vw,52px);color:var(--teal)">02</div>
+            <div class="h3" style="margin:.35em 0">Architecture &amp; Consensus</div>
+            <p class="p-sm">SHA-256, blocs, chaîne, P2P, PoW et halving (Planches 12–21)</p>
           </div>
           <div class="glass glass-must hoverable" style="cursor:pointer" onclick="App.go(21)">
-            <div class="big" style="font-size:clamp(32px,3.2vw,60px);color:var(--must)">03</div>
-            <div class="h3" style="margin:.4em 0">Écosystème 2026 &amp; DICP</div>
-            <p class="p-sm">Clés, adresses, 4 familles, chiffres 2026, Tunisie et grille DICP (Planches 22–27)</p>
+            <div class="big" style="font-size:clamp(28px,2.8vw,52px);color:var(--must)">03</div>
+            <div class="h3" style="margin:.35em 0">Écosystème &amp; DICP</div>
+            <p class="p-sm">Clés, 4 familles, chiffres 2026, Tunisie et grille DICP (Planches 22–27)</p>
           </div>
           <div class="glass glass-indigo hoverable" style="cursor:pointer" onclick="App.go(27)">
-            <div class="big" style="font-size:clamp(32px,3.2vw,60px);color:var(--indigo)">04</div>
-            <div class="h3" style="margin:.4em 0">Anatomie du Code</div>
-            <p class="p-sm">Explication et exécution Node.js d'après <i>blockchain discovery</i> (Planches 28–38)</p>
+            <div class="big" style="font-size:clamp(28px,2.8vw,52px);color:var(--indigo)">04</div>
+            <div class="h3" style="margin:.35em 0">Code Node.js</div>
+            <p class="p-sm">Explication et exécution <i>blockchain discovery</i> (Planches 28–38)</p>
+          </div>
+          <div class="glass glass-accent hoverable" style="cursor:pointer;border-left-color:#fb923c" onclick="App.go(38)">
+            <div class="big" style="font-size:clamp(28px,2.8vw,52px);color:#fb923c">05</div>
+            <div class="h3" style="margin:.35em 0">Implémentation Rust</div>
+            <p class="p-sm">Projet <code class="mono">blockchain_tp</code>, 6 modules &amp; perf <code class="mono">--release</code> (Planches 39–48)</p>
           </div>
         </div>
         <div class="glass rv d3" style="margin-top:1.2em;text-align:center">
@@ -1114,16 +1118,432 @@ Chaîne valide ? <span class="kw">false</span> <span class="cm">// Lien 1→2 ro
         </div>
       </div>`
   },
-  // 39
+  // 49
+  {
+    chap: '05 · PROJET RUST',
+    title: 'Chapitre 05 — Implémentation en Rust « blockchain_tp »',
+    scene: 'rust_architecture_3d',
+    light: false,
+    note: '<b>Planche 49 :</b> Ouverture de la Partie 5 : présentation du projet Rust personnel blockchain_tp. Faites pivoter la constellation 3D des 6 modules à droite !',
+    html: `
+      <div class="pad">
+        <div class="split-left shade" style="width:43%">
+          <div class="big rv" style="color:#fb923c">05</div>
+          <h2 class="h1 rv d1">Implémentation en Rust <br><span class="ser" style="color:var(--must)">« blockchain_tp »</span></h2>
+          <p class="p rv d2" style="margin-top:.9em">Architecture modulaire, logique mémoire sûre et exécution native en mode <code class="mono">--release</code>.</p>
+          <div class="glass glass-accent rv d3" style="margin-top:1.1em;border-left-color:#fb923c">
+            <p class="p-sm">Projet complet de <b>Hassen Achour</b> : <code class="mono">Cargo.toml</code>, 6 modules <code class="mono">src/*.rs</code> et sortie <code class="mono">cargo run --release</code>.</p>
+          </div>
+        </div>
+      </div>`
+  },
+  // 50
+  {
+    chap: '05 · PROJET RUST',
+    title: 'Arborescence de blockchain_tp et Cargo.toml',
+    scene: 'ambient_cyber',
+    light: false,
+    note: '<b>Planche 50 :</b> Structure complète du projet Cargo et avantages de la séparation en 6 modules Rust.',
+    html: `
+      <div class="pad pad-top">
+        <div class="kick rv">05 · PROJET RUST : STRUCTURE</div>
+        <h2 class="h2 rv d1" style="margin-bottom:.7em">Arborescence de <code class="mono">blockchain_tp</code> et configuration Cargo</h2>
+        <div class="grid-2 rv d2">
+          <div class="code-box" style="font-size:.75em">
+            <div class="code-head"><span>Arborescence — blockchain_tp/</span><span>6 modules</span></div>
+blockchain_tp/ <span class="cm">// Racine du projet Cargo</span><br>
+├── <span class="fn">Cargo.toml</span> <span class="cm">// Métadonnées + dépendance sha2</span><br>
+├── Cargo.lock <span class="cm">// Versions figées des crates</span><br>
+├── src/ <span class="cm">// Code source modulaire (6 fichiers)</span><br>
+│   ├── <span class="str">main.rs</span> <span class="cm">// Orchestrateur &amp; 6 démos</span><br>
+│   ├── <span class="str">hash.rs</span> <span class="cm">// SHA-256, SHA-256d, hex &amp; LE</span><br>
+│   ├── <span class="str">pow.rs</span> <span class="cm">// Preuve de travail &amp; chrono</span><br>
+│   ├── <span class="str">target.rs</span> <span class="cm">// Décodage bits, cible &amp; difficulté</span><br>
+│   ├── <span class="str">header.rs</span> <span class="cm">// En-tête 80 octets &amp; serialize()</span><br>
+│   └── <span class="str">chain.rs</span> <span class="cm">// Block, mine(), verify_chain()</span><br>
+└── target/release/<br>
+    └── <span class="num">blockchain_tp.exe</span> <span class="cm">// Exécutable natif Windows</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.8em">
+            <div class="code-box" style="font-size:.76em">
+              <div class="code-head"><span>Cargo.toml</span><span>Rust 2021</span></div>
+[package]<br>
+name = <span class="str">"blockchain_tp"</span><br>
+version = <span class="str">"0.1.0"</span><br>
+edition = <span class="str">"2021"</span> <span class="cm">// Règles Rust 2021</span><br><br>
+[dependencies]<br>
+sha2 = <span class="str">"0.10"</span> <span class="cm">// Crate cryptographique SHA-2</span>
+            </div>
+            <div class="glass glass-must">
+              <div class="h3" style="color:var(--must);margin-bottom:.4em">Pourquoi cette architecture modulaire ?</div>
+              <p class="p-sm">• <b>Séparation claire :</b> chaque couche (hash, PoW, cible, en-tête, chaîne) est isolée dans son propre module.<br>
+              • <b>Zéro allocation inutile :</b> tableaux fixes <code class="mono">[u8; 32]</code> sur la pile, idéal pour le minage intensif.<br>
+              • <b>Compilation <code class="mono">--release</code> :</b> optimisations LLVM pour des millions de hachages/sec.</p>
+            </div>
+          </div>
+        </div>
+      </div>`
+  },
+  // 41
+  {
+    chap: '05 · PROJET RUST',
+    title: 'Module Rust : src/hash.rs',
+    scene: 'ambient_cyber',
+    light: false,
+    note: '<b>Planche 41 :</b> Implémentation de SHA-256, du double hachage Bitcoin sha256d et des conversions Big/Little-Endian en Rust.',
+    html: `
+      <div class="pad pad-top">
+        <div class="kick rv">05 · MODULE RUST : HASH</div>
+        <h2 class="h2 rv d1" style="margin-bottom:.7em"><code class="mono">src/hash.rs</code> : SHA-256, double hachage et Little-Endian</h2>
+        <div class="grid-2 rv d2">
+          <div class="code-box" style="font-size:.73em">
+            <div class="code-head"><span>src/hash.rs (28 lignes)</span><span>[u8; 32]</span></div>
+<span class="kw">use</span> sha2::{Digest, Sha256};<br><br>
+<span class="kw">pub fn</span> <span class="fn">sha256</span>(data: &amp;[u8]) -&gt; [u8; <span class="num">32</span>] {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">let mut</span> h = Sha256::new();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;h.<span class="fn">update</span>(data);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;h.<span class="fn">finalize</span>().<span class="fn">into</span>() <span class="cm">// Retourne 32 octets fixes</span><br>
+}<br>
+<span class="kw">pub fn</span> <span class="fn">sha256d</span>(data: &amp;[u8]) -&gt; [u8; <span class="num">32</span>] {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">sha256</span>(&amp;<span class="fn">sha256</span>(data)) <span class="cm">// Double SHA-256 Bitcoin</span><br>
+}<br>
+<span class="kw">pub fn</span> <span class="fn">to_reverse_hex</span>(b: &amp;[u8]) -&gt; String {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;b.<span class="fn">iter</span>().<span class="fn">rev</span>().<span class="fn">map</span>(|x| <span class="fn">format!</span>(<span class="str">"{:02x}"</span>, x)).<span class="fn">collect</span>()<br>
+}<br>
+<span class="kw">pub fn</span> <span class="fn">hex_to_int256_le</span>(hexa: &amp;str) -&gt; [u8; <span class="num">32</span>] {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">assert_eq!</span>(hexa.<span class="fn">len</span>(), <span class="num">64</span>); <span class="cm">// 64 car. hex = 32 octets</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">let mut</span> bytes = [<span class="num">0u8</span>; <span class="num">32</span>];<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">for</span> i <span class="kw">in</span> <span class="num">0</span>..<span class="num">32</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bytes[<span class="num">31</span> - i] = u8::<span class="fn">from_str_radix</span>(&amp;hexa[<span class="num">2</span>*i..<span class="num">2</span>*i+<span class="num">2</span>], <span class="num">16</span>).<span class="fn">expect</span>(...);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;bytes<br>
+}
+          </div>
+          <div class="glass glass-teal" style="display:flex;flex-direction:column;justify-content:center;gap:.75em">
+            <div class="h3" style="color:var(--teal)">Logique &amp; Fonctionnement</div>
+            <div class="step-row"><div class="step-num">1</div><div class="p-sm"><b><code class="mono">[u8; 32]</code> :</b> type tableau fixe de 256 bits, copié efficacement sans tas (<i>stack-only</i>).</div></div>
+            <div class="step-row"><div class="step-num">2</div><div class="p-sm"><b><code class="mono">sha256d</code> :</b> enchaîne deux hachages (<code class="mono">sha256(&amp;sha256(data))</code>) comme exigé par les blocs Bitcoin.</div></div>
+            <div class="step-row"><div class="step-num">3</div><div class="p-sm"><b><code class="mono">to_reverse_hex</code> :</b> itère à l'envers (<code class="mono">.rev()</code>) pour afficher les zéros en tête (Big-Endian).</div></div>
+            <div class="step-row" style="margin-bottom:0"><div class="step-num">4</div><div class="p-sm"><b><code class="mono">hex_to_int256_le</code> :</b> vérifie la taille (64 hex) et écrit à l'index <code class="mono">31 - i</code> pour convertir en Little-Endian.</div></div>
+          </div>
+        </div>
+      </div>`
+  },
+  // 42
+  {
+    chap: '05 · PROJET RUST',
+    title: 'Module Rust : src/pow.rs',
+    scene: 'ambient_cyber',
+    light: false,
+    note: '<b>Planche 42 :</b> Optimisation du tampon unique en Rust et gain de vitesse ~6,4× face à Node.js.',
+    html: `
+      <div class="pad pad-top">
+        <div class="kick rv">05 · MODULE RUST : PREUVE DE TRAVAIL</div>
+        <h2 class="h2 rv d1" style="margin-bottom:.7em"><code class="mono">src/pow.rs</code> : Recherche du nonce et benchmark haute performance</h2>
+        <div class="grid-2 rv d2">
+          <div class="code-box" style="font-size:.73em">
+            <div class="code-head"><span>src/pow.rs (32 lignes)</span><span>0..=u32::MAX</span></div>
+<span class="kw">pub fn</span> <span class="fn">calculate_proof_of_work</span>(proof: &amp;str, message: &amp;[u8]) -&gt; [u8; <span class="num">4</span>] {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">let</span> n = message.<span class="fn">len</span>();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">let mut</span> buf = message.<span class="fn">to_vec</span>();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;buf.<span class="fn">extend_from_slice</span>(&amp;[<span class="num">0u8</span>; <span class="num">4</span>]); <span class="cm">// Réserve 4 octets</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">for</span> nonce <span class="kw">in</span> <span class="num">0</span>..=u32::MAX { <span class="cm">// Jusqu'à 4,29 milliards</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;buf[n..].<span class="fn">copy_from_slice</span>(&amp;nonce.<span class="fn">to_le_bytes</span>());<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> <span class="fn">to_reverse_hex</span>(&amp;<span class="fn">sha256</span>(&amp;buf)).<span class="fn">starts_with</span>(proof) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> nonce.<span class="fn">to_le_bytes</span>(); <span class="cm">// Retourne le nonce LE</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">panic!</span>(<span class="str">"aucun nonce trouvé sur 32 bits"</span>);<br>
+}<br>
+<span class="kw">pub fn</span> <span class="fn">test_proof_of_work</span>(message: &amp;[u8], loops: usize) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">for</span> i <span class="kw">in</span> <span class="num">1</span>..=loops {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">let</span> proof = <span class="str">"0"</span>.<span class="fn">repeat</span>(i); <span class="cm">// '0', '00', ..., '00000'</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">let</span> t1 = Instant::now(); <span class="cm">// Chronomètre précis</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">let</span> nonce = <span class="fn">calculate_proof_of_work</span>(&amp;proof, message);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">let</span> elapsed = t1.<span class="fn">elapsed</span>().<span class="fn">as_millis</span>();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+}
+          </div>
+          <div class="glass glass-must" style="display:flex;flex-direction:column;justify-content:center;gap:.8em">
+            <div class="h3" style="color:var(--must)">Logique d'optimisation</div>
+            <div class="step-row"><div class="step-num">1</div><div class="p-sm"><b>Tampon unique :</b> <code class="mono">buf</code> est alloué une seule fois ; seuls les 4 derniers octets <code class="mono">buf[n..]</code> sont écrasés à chaque itération.</div></div>
+            <div class="step-row"><div class="step-num">2</div><div class="p-sm"><b><code class="mono">to_le_bytes()</code> :</b> méthode native Rust qui encode instantanément <code class="mono">u32</code> en Little-Endian.</div></div>
+            <div class="step-row" style="margin-bottom:0"><div class="step-num">3</div><div class="p-sm"><b>Gain de vitesse :</b> pour <code class="mono">'00000'</code>, Rust (<code class="mono">--release</code>) met <b>1 899 ms</b> contre <b>12 241 ms</b> en Node.js (<b>~6,4× plus rapide !</b>).</div></div>
+          </div>
+        </div>
+      </div>`
+  },
+  // 43
+  {
+    chap: '05 · PROJET RUST',
+    title: 'Module Rust : src/target.rs',
+    scene: 'ambient_cyber',
+    light: false,
+    note: '<b>Planche 43 :</b> Décodage de bits en [u8; 32], comparaison 256 bits et facteur d\'ajustement borné [0.25, 4.0].',
+    html: `
+      <div class="pad pad-top">
+        <div class="kick rv">05 · MODULE RUST : CIBLE &amp; DIFFICULTÉ</div>
+        <h2 class="h2 rv d1" style="margin-bottom:.7em"><code class="mono">src/target.rs</code> : Décodage de bits, vérification et ajustement</h2>
+        <div class="grid-2 rv d2">
+          <div class="code-box" style="font-size:.72em">
+            <div class="code-head"><span>src/target.rs (32 lignes)</span><span>256 bits</span></div>
+<span class="kw">pub fn</span> <span class="fn">bits_to_target</span>(bits: u32) -&gt; [u8; <span class="num">32</span>] {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">let</span> exponent = (bits &gt;&gt; <span class="num">24</span>) <span class="kw">as</span> i32; <span class="cm">// Octet fort</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">let</span> mantissa = bits &amp; <span class="num">0x007f_ffff</span>; <span class="cm">// 23 bits</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">let mut</span> target = [<span class="num">0u8</span>; <span class="num">32</span>];<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">for</span> k <span class="kw">in</span> <span class="num">0</span>..<span class="num">3i32</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">let</span> idx = <span class="num">31</span> - (exponent - <span class="num">3</span>) - k;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> (<span class="num">0</span>..<span class="num">32</span>).<span class="fn">contains</span>(&amp;idx) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;target[idx <span class="kw">as</span> usize] = ((mantissa &gt;&gt; (<span class="num">8</span> * k)) &amp; <span class="num">0xff</span>) <span class="kw">as</span> u8;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;target<br>
+}<br>
+<span class="kw">pub fn</span> <span class="fn">difficulty</span>(bits: u32) -&gt; f64 {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">target_to_f64</span>(&amp;<span class="fn">bits_to_target</span>(<span class="num">0x1d00ffff</span>)) / <span class="fn">target_to_f64</span>(&amp;<span class="fn">bits_to_target</span>(bits))<br>
+}<br>
+<span class="kw">pub fn</span> <span class="fn">meets_target</span>(hash: &amp;[u8; <span class="num">32</span>], target: &amp;[u8; <span class="num">32</span>]) -&gt; bool {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">let mut</span> be = *hash; be.<span class="fn">reverse</span>(); <span class="cm">// Ordre Big-Endian</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;be &lt;= *target <span class="cm">// Comparaison directe sur 256 bits</span><br>
+}<br>
+<span class="kw">pub fn</span> <span class="fn">retarget_factor</span>(reel_secondes: f64) -&gt; f64 {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;(reel_secondes / (<span class="num">14.0</span> * <span class="num">24.0</span> * <span class="num">3600.0</span>)).<span class="fn">clamp</span>(<span class="num">0.25</span>, <span class="num">4.0</span>)<br>
+}
+          </div>
+          <div class="glass glass-indigo" style="display:flex;flex-direction:column;justify-content:center;gap:.75em">
+            <div class="h3" style="color:var(--lilac)">Logique mathématique</div>
+            <div class="step-row"><div class="step-num">1</div><div class="p-sm"><b><code class="mono">bits_to_target</code> :</b> place les 3 octets de la mantisse dans un tableau de 32 octets Big-Endian selon <code class="mono">exponent</code>.</div></div>
+            <div class="step-row"><div class="step-num">2</div><div class="p-sm"><b><code class="mono">meets_target</code> :</b> inverse le hash (<code class="mono">be.reverse()</code>) et compare directement <code class="mono">be &lt;= *target</code> octet par octet.</div></div>
+            <div class="step-row"><div class="step-num">3</div><div class="p-sm"><b><code class="mono">difficulty</code> :</b> convertit la cible en <code class="mono">f64</code> (base 256) et divise la cible max <code class="mono">0x1d00ffff</code> par la cible courante.</div></div>
+            <div class="step-row" style="margin-bottom:0"><div class="step-num">4</div><div class="p-sm"><b><code class="mono">retarget_factor</code> :</b> borne l'ajustement entre <code class="mono">×0.25</code> et <code class="mono">×4.0</code> comme le protocole Bitcoin.</div></div>
+          </div>
+        </div>
+      </div>`
+  },
+  // 44
+  {
+    chap: '05 · PROJET RUST',
+    title: 'Module Rust : src/header.rs',
+    scene: 'ambient_cyber',
+    light: false,
+    note: '<b>Planche 44 :</b> Structure Header fortement typée et sérialisation exacte sur 80 octets sans réallocation.',
+    html: `
+      <div class="pad pad-top">
+        <div class="kick rv">05 · MODULE RUST : EN-TÊTE DE BLOC</div>
+        <h2 class="h2 rv d1" style="margin-bottom:.7em"><code class="mono">src/header.rs</code> : Structure <code class="mono">Header</code> et sérialisation sur 80 octets</h2>
+        <div class="grid-2 rv d2">
+          <div class="code-box" style="font-size:.73em">
+            <div class="code-head"><span>src/header.rs (27 lignes)</span><span>80 octets</span></div>
+<span class="kw">use</span> crate::hash::sha256d;<br><br>
+<span class="kw">pub struct</span> <span class="fn">Header</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">pub</span> version: u32, <span class="cm">// 4 octets</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">pub</span> previous_block_hash: [u8; <span class="num">32</span>], <span class="cm">// 32 octets</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">pub</span> merkle_root_hash: [u8; <span class="num">32</span>], <span class="cm">// 32 octets</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">pub</span> time: u32, <span class="cm">// 4 octets</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">pub</span> bits: u32, <span class="cm">// 4 octets</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">pub</span> nonce: u32, <span class="cm">// 4 octets</span><br>
+}<br>
+<span class="kw">impl</span> Header {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">pub fn</span> <span class="fn">serialize</span>(&amp;<span class="kw">self</span>) -&gt; Vec&lt;u8&gt; {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">let mut</span> v = Vec::<span class="fn">with_capacity</span>(<span class="num">80</span>); <span class="cm">// Capacité exacte</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v.<span class="fn">extend_from_slice</span>(&amp;<span class="kw">self</span>.version.<span class="fn">to_le_bytes</span>());<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v.<span class="fn">extend_from_slice</span>(&amp;<span class="kw">self</span>.previous_block_hash);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v.<span class="fn">extend_from_slice</span>(&amp;<span class="kw">self</span>.merkle_root_hash);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v.<span class="fn">extend_from_slice</span>(&amp;<span class="kw">self</span>.time.<span class="fn">to_le_bytes</span>());<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v.<span class="fn">extend_from_slice</span>(&amp;<span class="kw">self</span>.bits.<span class="fn">to_le_bytes</span>());<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v.<span class="fn">extend_from_slice</span>(&amp;<span class="kw">self</span>.nonce.<span class="fn">to_le_bytes</span>());<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v <span class="cm">// Retourne les 80 octets</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">pub fn</span> <span class="fn">hash</span>(&amp;<span class="kw">self</span>) -&gt; [u8; <span class="num">32</span>] { <span class="fn">sha256d</span>(&amp;<span class="kw">self</span>.<span class="fn">serialize</span>()) }<br>
+}
+          </div>
+          <div class="glass glass-teal" style="display:flex;flex-direction:column;justify-content:center;gap:.8em">
+            <div class="h3" style="color:var(--teal)">Logique binaire stricte</div>
+            <div class="step-row"><div class="step-num">1</div><div class="p-sm"><b>Typage fort :</b> impose la taille exacte de chaque champ à la compilation (<code class="mono">u32 = 4 o</code>, <code class="mono">[u8; 32] = 32 o</code>).</div></div>
+            <div class="step-row"><div class="step-num">2</div><div class="p-sm"><b><code class="mono">Vec::with_capacity(80)</code> :</b> évite toute réallocation mémoire lors de l'assemblage des 6 champs.</div></div>
+            <div class="step-row" style="margin-bottom:0"><div class="step-num">3</div><div class="p-sm"><b>Méthode <code class="mono">.hash()</code> :</b> sérialise les 80 octets en Little-Endian puis applique <code class="mono">sha256d()</code> pour produire l'identifiant du bloc.</div></div>
+          </div>
+        </div>
+      </div>`
+  },
+  // 45
+  {
+    chap: '05 · PROJET RUST',
+    title: 'Module Rust : src/chain.rs',
+    scene: 'ambient_cyber',
+    light: false,
+    note: '<b>Planche 45 :</b> Les 3 verrous d\'intégrité de verify_chain() et gestion d\'erreur Result<(), String>.',
+    html: `
+      <div class="pad pad-top">
+        <div class="kick rv">05 · MODULE RUST : CHAÎNE &amp; INTÉGRITÉ</div>
+        <h2 class="h2 rv d1" style="margin-bottom:.7em"><code class="mono">src/chain.rs</code> : Minage, construction et vérification de la chaîne</h2>
+        <div class="grid-2 rv d2">
+          <div class="code-box" style="font-size:.72em">
+            <div class="code-head"><span>src/chain.rs (48 lignes — extraits clés)</span><span>Result&lt;(), String&gt;</span></div>
+<span class="kw">pub struct</span> <span class="fn">Block</span> { <span class="kw">pub</span> header: Header, <span class="kw">pub</span> data: String }<br><br>
+<span class="kw">pub fn</span> <span class="fn">mine</span>(header: &amp;<span class="kw">mut</span> Header) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">let</span> target = <span class="fn">bits_to_target</span>(header.bits);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">while</span> !<span class="fn">meets_target</span>(&amp;header.<span class="fn">hash</span>(), &amp;target) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;header.nonce = header.nonce.<span class="fn">wrapping_add</span>(<span class="num">1</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+}<br>
+<span class="kw">pub fn</span> <span class="fn">verify_chain</span>(chain: &amp;[Block]) -&gt; Result&lt;(), String&gt; {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">for</span> (i, b) <span class="kw">in</span> chain.<span class="fn">iter</span>().<span class="fn">enumerate</span>() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> b.header.merkle_root_hash != <span class="fn">sha256d</span>(b.data.<span class="fn">as_bytes</span>()) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> Err(<span class="fn">format!</span>(<span class="str">"bloc {i} : contenu altéré..."</span>));<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> !<span class="fn">meets_target</span>(&amp;b.header.<span class="fn">hash</span>(), &amp;<span class="fn">bits_to_target</span>(b.header.bits)) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> Err(<span class="fn">format!</span>(<span class="str">"bloc {i} : la preuve-de-travail..."</span>));<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> i &gt; <span class="num">0</span> &amp;&amp; b.header.previous_block_hash != chain[i - <span class="num">1</span>].header.<span class="fn">hash</span>() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> Err(<span class="fn">format!</span>(<span class="str">"bloc {i} : l'empreinte du bloc précédent..."</span>));<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Ok(()) <span class="cm">// Tous les blocs sont intègres</span><br>
+}
+          </div>
+          <div class="glass glass-accent" style="display:flex;flex-direction:column;justify-content:center;gap:.75em">
+            <div class="h3" style="color:var(--verm)">Les 3 verrous d'intégrité</div>
+            <div class="step-row"><div class="step-num">1</div><div class="p-sm"><b>Empreinte du contenu :</b> vérifie que <code class="mono">data</code> n'a pas été modifiée (<code class="mono">merkle_root_hash == sha256d(data)</code>).</div></div>
+            <div class="step-row"><div class="step-num">2</div><div class="p-sm"><b>Preuve de travail :</b> vérifie que le hash respecte bien la cible <code class="mono">bits</code>.</div></div>
+            <div class="step-row"><div class="step-num">3</div><div class="p-sm"><b>Chaînage :</b> vérifie que <code class="mono">previous_block_hash == hash du bloc i - 1</code>.</div></div>
+            <div class="glass" style="margin-top:.2em;padding:.7em 1em">
+              <p class="p-sm"><b><code class="mono">Result&lt;(), String&gt;</code> :</b> gestion d'erreur idiomatique Rust indiquant exactement quel bloc a cassé.</p>
+            </div>
+          </div>
+        </div>
+      </div>`
+  },
+  // 46
+  {
+    chap: '05 · PROJET RUST',
+    title: 'Module Rust : src/main.rs',
+    scene: 'ambient_cyber',
+    light: false,
+    note: '<b>Planche 46 :</b> Les 6 démonstrations orchestrées par main.rs et le scénario complet de tentative de fraude.',
+    html: `
+      <div class="pad pad-top">
+        <div class="kick rv">05 · MODULE RUST : ORCHESTRATEUR</div>
+        <h2 class="h2 rv d1" style="margin-bottom:.7em"><code class="mono">src/main.rs</code> : Les 6 démonstrations et le scénario d'attaque</h2>
+        <div class="grid-2 rv d2">
+          <div class="code-box" style="font-size:.73em">
+            <div class="code-head"><span>src/main.rs (142 lignes — structure)</span><span>6 démos</span></div>
+<span class="kw">mod</span> chain; <span class="kw">mod</span> hash; <span class="kw">mod</span> header; <span class="kw">mod</span> pow; <span class="kw">mod</span> target;<br><br>
+<span class="kw">fn</span> <span class="fn">demo_mini_blockchain</span>() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">let</span> bits = <span class="num">0x1f00ffff</span>; <span class="cm">// Difficulté adaptée au TP</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">let mut</span> chain = <span class="fn">build_chain</span>(&amp;[<span class="str">"Alice -&gt; Bob : 10"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"Bob -&gt; Carole : 4"</span>, <span class="str">"Carole -&gt; Dave : 1"</span>], bits);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm">// 1. Chaîne saine -&gt; Ok(())</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;chain[<span class="num">1</span>].data = <span class="str">"Bob -&gt; Eve : 400"</span>.<span class="fn">to_string</span>(); <span class="cm">// Fraude</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm">// 2. Contenu modifié -&gt; Err(contenu altéré)</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;chain[<span class="num">1</span>].header.merkle_root_hash = <span class="fn">sha256d</span>(chain[<span class="num">1</span>].data.<span class="fn">as_bytes</span>());<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm">// 3. Empreinte MAJ -&gt; Err(PoW non satisfaite)</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">mine</span>(&amp;<span class="kw">mut</span> chain[<span class="num">1</span>].header); <span class="cm">// Pirate re-mine le bloc 1</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm">// 4. Bloc 1 re-miné -&gt; Err(bloc 2 cassé !)</span><br>
+}<br>
+<span class="kw">fn</span> <span class="fn">main</span>() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">let</span> message = <span class="str">b"hello world"</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">demo_sha256</span>(message); <span class="fn">demo_nonce</span>(message);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">demo_preuve_de_travail</span>(message); <span class="fn">demo_cible_difficulte</span>();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">demo_blocs_reels</span>(); <span class="fn">demo_mini_blockchain</span>();<br>
+}
+          </div>
+          <div class="glass glass-must" style="display:flex;flex-direction:column;justify-content:center;gap:.8em">
+            <div class="h3" style="color:var(--must)">Progression pédagogique</div>
+            <div class="step-row"><div class="step-num">1</div><div class="p-sm"><b>3.4 à 3.9 :</b> reproduit et valide chaque valeur mathématique du support <i>« blockchain discovery »</i> (SHA-256, Little-Endian, PoW, cible, difficulté).</div></div>
+            <div class="step-row"><div class="step-num">2</div><div class="p-sm"><b>Blocs réels :</b> vérifie les empreintes exactes du Bloc 125 552 et du Bloc Genesis (Bloc 0).</div></div>
+            <div class="step-row" style="margin-bottom:0"><div class="step-num">3</div><div class="p-sm"><b>Scénario d'attaque :</b> démontre étape par étape pourquoi même en re-minant le bloc 1 falsifié, le bloc 2 rejette la fraude.</div></div>
+          </div>
+        </div>
+      </div>`
+  },
+  // 47
+  {
+    chap: '05 · EXÉCUTION RUST',
+    title: 'Sortie console : cargo run --release (SHA-256, PoW, Cible)',
+    scene: 'ambient_cyber',
+    light: false,
+    note: '<b>Planche 47 :</b> Sortie réelle de cargo run --release : Rust trouve le nonce à 5 zéros en 1 899 ms contre 12 241 ms en JavaScript.',
+    html: `
+      <div class="pad pad-top">
+        <div class="kick rv">05 · EXÉCUTION DU CODE RUST (1/2)</div>
+        <h2 class="h2 rv d1" style="margin-bottom:.7em">Sortie console : <code class="mono">cargo run --release</code> (SHA-256, PoW, Cible)</h2>
+        <div class="code-box rv d2" style="font-size:.73em;line-height:1.5">
+          <div class="code-head"><span>PS C:\\3 eme BI\\Cybersecurity\\DS2\\Rust blockchain\\blockchain_tp&gt; cargo run --release</span><span>Finished in 0.06s</span></div>
+Running <span class="str">\`target\\release\\blockchain_tp.exe\`</span><br>
+==================== 3.4 SHA-256 ====================<br>
+sha256 : <span class="fn">b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9</span>  (== attendu)<br>
+==================== 3.5 Nonce et Little-Endian ====================<br>
+1 en Big-Endian : <span class="num">00000001</span>  |  1 en Little-Endian : <span class="num">01000000</span>  |  nonce 1000 (LE) : <span class="str">e8030000</span><br>
+sha256(msg+nonce) : <span class="fn">51b2583117a8e0c8551883127bba6bdc3fe6603ac58ce4ad5c1c2a6def9be485</span>  (== attendu)<br>
+==================== 3.6 Preuve-de-travail ====================<br>
+nonce pour '00' : <span class="str">0e000000</span>  |  hash : <span class="fn">003a669f5c15dd75046bae1661f6a7326bbb80ec217080bff5c97286dc03d7c6</span><br>
+hash: <span class="fn">003a66...</span> nonce: <span class="num">0000000e</span> elapsedTime: <span class="fn">0 ms</span>   |   hash: <span class="fn">0001c1...</span> nonce: <span class="num">00001f0a</span> elapsedTime: <span class="fn">32 ms</span><br>
+hash: <span class="fn">00008e...</span> nonce: <span class="num">0000fca8</span> elapsedTime: <span class="fn">162 ms</span> |   hash: <span class="fn">000003...</span> nonce: <span class="num">0008e973</span> elapsedTime: <span class="num">1899 ms</span><br>
+==================== 3.7 - 3.9 Cible, difficulté, ajustement ====================<br>
+difficulté pour bits <span class="num">0x1b0404cb</span> : <span class="fn">16307.420939</span>  |  2016 blocs en 12j -&gt; cible × 0.8571 -&gt; diff × 1.1667
+        </div>
+        <div class="glass glass-teal rv d3" style="margin-top:.85em">
+          <p class="p-sm"><b>Performance mesurée :</b> en mode <code class="mono">--release</code>, Rust trouve le nonce à 5 zéros (<code class="mono">0x0008e973</code>) en <b>1 899 ms</b> contre <b>12 241 ms</b> en JavaScript, avec <b>100 % d'exactitude</b> sur les empreintes.</p>
+        </div>
+      </div>`
+  },
+  // 48
+  {
+    chap: '05 · EXÉCUTION RUST',
+    title: 'Sortie console : Blocs réels & Détection de fraude',
+    scene: 'ambient_cyber',
+    light: false,
+    note: '<b>Planche 48 :</b> Vérification des blocs 125 552 et Genesis + simulateur interactif des 4 étapes de verify_chain().',
+    html: `
+      <div class="pad pad-top">
+        <div class="kick rv">05 · EXÉCUTION DU CODE RUST (2/2)</div>
+        <h2 class="h2 rv d1" style="margin-bottom:.7em">Sortie console : Blocs réels et détection de fraude en cascade</h2>
+        <div class="grid-2 rv d2">
+          <div class="code-box" style="font-size:.7em;line-height:1.45">
+            <div class="code-head"><span>Sortie cargo run --release</span><span>Blocs &amp; Fraude</span></div>
+==================== 3.10 Bloc 125552 ====================<br>
+empreinte : <span class="fn">00000000000000001e8d6829a8a21adc5d38d0a473b144b6765798e61f98bd1d</span> | valide ? <span class="str">true</span><br>
+==================== Bloc genesis (bloc 0) ================<br>
+empreinte : <span class="fn">000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f</span> | valide ? <span class="str">true</span><br>
+==================== Mini-blockchain ======================<br>
+bloc 0 : hash <span class="num">0000e52b41824054...</span> nonce <span class="num">32844</span><br>
+bloc 1 : hash <span class="num">00004c35d82ea9b1...</span> nonce <span class="num">30651</span><br>
+bloc 2 : hash <span class="num">0000102a97e30b2b...</span> nonce <span class="num">47965</span><br>
+chaîne intacte        -&gt; <span class="str">Ok(())</span><br>
+contenu modifié       -&gt; <span class="kw">Err</span>(<span class="str">"bloc 1 : contenu altéré..."</span>)<br>
+empreinte contenu MAJ -&gt; <span class="kw">Err</span>(<span class="str">"bloc 1 : preuve-de-travail..."</span>)<br>
+bloc 1 re-miné        -&gt; <span class="kw">Err</span>(<span class="str">"bloc 2 : bloc précédent..."</span>)
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.8em;justify-content:center">
+            <div class="glass glass-accent">
+              <div class="h3" style="color:var(--verm)">Simulateur interactif <code class="mono">verify_chain()</code></div>
+              <p class="p-sm" style="margin:.3em 0 .6em">Cliquez sur chaque étape de la tentative de fraude :</p>
+              <div style="display:flex;flex-wrap:wrap;gap:.45em">
+                <button class="btn-action teal" style="font-size:.78em" onclick="App.stepRustAttack(1)">1. Chaîne saine</button>
+                <button class="btn-action" style="font-size:.78em" onclick="App.stepRustAttack(2)">2. Contenu modifié</button>
+                <button class="btn-action indigo" style="font-size:.78em" onclick="App.stepRustAttack(3)">3. Hash MAJ</button>
+                <button class="btn-action" style="font-size:.78em" onclick="App.stepRustAttack(4)">4. Bloc 1 re-miné</button>
+              </div>
+              <div class="live-out" id="rust-attack-out">Cliquez sur une étape pour voir le verdict de verify_chain()…</div>
+            </div>
+            <div class="glass">
+              <p class="p-sm"><b>Démonstration complète :</b> les 3 étapes de falsification échouent successivement face à <code class="mono">verify_chain()</code>. L'immutabilité repose sur le coût de re-minage de toute la suite.</p>
+            </div>
+          </div>
+        </div>
+      </div>`
+  },
+  // 49
   {
     chap: 'CONCLUSION',
     title: 'Conclusion : Confiance mathématique',
     scene: 'ambient_cyber',
     light: false,
-    note: '<b>Planche 39 :</b> Les 3 piliers à retenir. "Don\'t trust, verify."',
+    note: '<b>Planche 49 :</b> Les 3 piliers à retenir. "Don\'t trust, verify."',
     html: `
       <div class="pad">
-        <div class="kick rv">PLANCHE XXXIX · CONCLUSION</div>
+        <div class="kick rv">PLANCHE XLIX · CONCLUSION</div>
         <h2 class="h1 rv d1" style="margin-bottom:.7em">La blockchain ne supprime pas la confiance.<br><span class="ser" style="color:var(--must)">Elle la déplace vers le code et les maths.</span></h2>
         <div class="grid-3 rv d2">
           <div class="glass glass-teal">
@@ -1147,13 +1567,13 @@ Chaîne valide ? <span class="kw">false</span> <span class="cm">// Lien 1→2 ro
         </div>
       </div>`
   },
-  // 40
+  // 50
   {
     chap: 'FIN',
     title: 'Merci ! Place à vos questions',
     scene: 'blockchain_finale',
     light: false,
-    note: '<b>Planche 40 :</b> Fin de la présentation. Ouvrir la discussion avec le jury et les étudiants.',
+    note: '<b>Planche 50 :</b> Fin de la présentation. Ouvrir la discussion avec le jury et les étudiants.',
     html: `
       <div class="pad" style="align-items:center;text-align:center">
         <div class="glass rv" style="max-width:680px;padding:2.5vw 3.5vw">
@@ -1164,7 +1584,9 @@ Chaîne valide ? <span class="kw">false</span> <span class="cm">// Lien 1→2 ro
             <span class="chip teal">3e année BI · Groupe 2</span>
             <span class="chip must">IHEC Carthage · 2026–2027</span>
           </div>
-          <p class="hand" style="margin-top:1em">Don't trust, verify.</p>
+          <div class="glass" style="margin-top:1.3em;text-align:left;padding:.85em 1.1em;font-size:.78em;border-color:rgba(242,193,78,.28)">
+            <b style="color:var(--must)">Note de transparence :</b> Cette présentation a été conçue avec l’assistance de l’IA et personnalisée par mes soins. En revanche, l’ensemble de l’analyse, de l’explication du code et de l’implémentation en langage Rust (<code class="mono">blockchain_tp</code>) constitue mon travail personnel ; l’IA n’y a été utilisée que de manière ponctuelle pour découvrir la syntaxe de Rust, un langage nouveau pour moi.
+          </div>
         </div>
       </div>`
   }
